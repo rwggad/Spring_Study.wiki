@@ -83,6 +83,16 @@
 
    - 여기서 보면 스프링 컨테이너, Bean(객체)는 생명주기가 같다고 볼 수 있다.
 
-   - **Bean의 생성 시점, 소멸 시점을 특정 시간대로 하고 싶으면 어떻게 하는가 ? (interface 사용하는 방법)** 
-     1. 특정 시점 생성 
-     2. 특정 시점 소멸
+   - **Bean의 생성 시점, 소멸 시점에 특정 작업을 하고 싶으면 어떻게 하는가 ? (interface 사용하는 방법)** 
+     0. 사용하고자 하는 Bean을 정의한 Class에 implements 해서 오버라이딩 후 사용
+     1. **생성 시점** (InitializingBean interface implement -> Override afterPropertiesSet)
+     2. **소멸 시점** (DisposableBean interface implement -> Override destroy)
+
+
+   - **Bean의 생성 시점, 소멸 시점에 특정 작업을 하고 싶으면 어떻게 하는가 ? (Method 사용하는 방법)** 
+     1. **생성 시점** 
+     2. 스프링 컨테이너에서 bean속성에 init_method="함수이름" 사용
+     3. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
+     4. **소멸 시점**
+     5. 스프링 컨네이너에서 bean속성에 destory_method="함수 이름" 사용
+     6. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
