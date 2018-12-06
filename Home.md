@@ -52,5 +52,5 @@
 
 ### 의존객체 자동주입?
    - 스프링 설정파일에서 (스프링 컨테이너) 의존객체를 주입할 때 Constructor-org 또는 property 태그로 의존 대상을 명시하지 않아도 스프링 컨테이너가 자동으로 의존객체 대상을 찾아서 주입해주는 것
-     1. @Aotuwired : 스프링 컨테이너에 수많은 Bean들 중에서 @Aotowried annotation이 붙어있는 메서드 또는 생성자와 **객체 타입이 같은** Bean을 자동으로 주입해준다. 
+     1. @Aotuwired : 스프링 컨테이너에 수많은 Bean들 중에서 @Aotowried annotation이 붙어있는 필드, 메서드 또는 생성자와 **객체 타입이 같은** Bean을 자동으로 주입해준다. 
 
