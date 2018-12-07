@@ -37,26 +37,38 @@
 
 ### IOC 컨테이너
    - 쉽게 말해서 각각의 객체(Bean), 위에서 말한 인터페이스를 통해 만들어진 A,B,C...등등의 객체(Bean)들을 담고 있는 것.
-   - resorce 폴더에 xml파일들..
+   - 소스 코드상에서 resorce 폴더에 xml파일들 또는 @Configuration annotation을 사용한 class들을 뜻한다.
 
 ***
 
 ### Bean(객체)
    - 스프링 컨테이너에서 생성되는 객체 
 
-   - singleton (싱글톤)이란 스프링 컨테이너에서 생성된 특정 Bean은 하나의 객체이기 때문에 각각 다른 곳에서 getBean으로 사용해도 같은 Bean을 참조하게 된다. (동일한 객체의 참조) - default
+   - 스프링에서 생성되는 Bean(객체)들은 두가지 type이 존재한다.
+     1. singleton (싱글톤)이란 스프링 컨테이너에서 생성된 특정 Bean은 하나의 객체이기 때문에 각각 다른 곳에서 getBean으로 사용해도 같은 Bean을 참조하게 된다. (동일한 객체의 참조) - default
 
-   - prototype (프로토타입)이란 싱글톤과는 반대 개념으로 getBean을 사용할 떄 마다 새로운 Bean을 생성해준다. (스프링 컨테이너에서 Bean을 정의할 떄 scope속성으로 속성값을 prototype이라는 속성값을 부여해준다. - 흔하지는 않음
+     2. prototype (프로토타입)이란 싱글톤과는 반대 개념으로 getBean을 사용할 떄 마다 새로운 Bean을 생성해준다. (스프링 컨테이너에서 Bean을 정의할 떄 scope속성으로 속성값을 prototype이라는 속성값을 부여해준다. - 흔하지는 않음
 
 ***
 
 ### 의존객체 자동주입?
-   - 스프링 설정파일에서 (스프링 컨테이너) 의존객체를 주입할 때 Constructor-org 또는 property 태그로 의존 대상을 명시하지 않아도 스프링 컨테이너가 자동으로 의존객체 대상을 찾아서 주입해주는 것
-     1. @Autowired : 스프링 컨테이너에 수많은 Bean들 중에서 @Aotowried annotation이 붙어있는 필드, 메서드 또는 생성자와 **객체 타입이 같은** Bean을 자동으로 주입해준다. 
-     2. @Autowired를 사용할 때 생성자에 사용할 때는 그냥 사용하면된다, 하지만 필드나 메서드에 사용할때는 default 생성자가 반드시 존재 해야한다.
-     3. @Resource : Autowired는 스프링컨테이너에서 객체의 타입을 보는데, Resource는 객체 타입이 아니라 **객체의 이름**을 보고 주입을 해준다. 참고로 Resource는 생성자에는 사용을 할 수 없다.
-     4. @Autowired 속성중 required 라는 속성이 있다. 이 속성을 false로 한다면 스프링 컨테이너에서 현재 주입하려는 Bean이 존재 하지 않는다면 자동으로 주입을 하지 말라는 뜻.
-     5. @Inject : @Autowired와 거의 비슷하다. required 속성은 지원하지 않는다.
+   - 스프링 설정파일에서 (스프링 컨테이너) 의존객체를 주입할 때 Constructor-org(생성자로 의존성 객체 주입) 또는 property(함수의 매개변수로 의존성 객체 주입) 태그로 의존 대상을 명시하지 않아도 스프링 컨테이너가 자동으로 의존객체 대상을 찾아서 주입해주는 것
+
+   - @Autowired, @Resource, @Inject annnotation을 사용하는 방법들이 있다. (스프링 프레임워크에서 표준은 @Autowired이다) 
+   
+   - @Autowired annotation
+     1. 스프링 프레임워크에서 주로 사용하는 표준 방식이다.
+     2. 자동으로 @Autowired가 붙은 **객체의 타입**과 같은 Bean(객체)를 스프링 컨테이너에서 찾아서 자동으로 주입해준다.
+     3. 필드, 생성자, 메서드에서 사용 
+     4. 만약 생성자가 아닌곳에서 사용한다면 기본 생성자가 존재해야한다.
+     5. @Autowired(requried = ?) 속성값이 있는데 ? = false 이면 스프링 컨테이너에서 자동으로 주입하려는 Bean(객체)가 존재하지 않는다면 예외 처리가 아니라 그냥 넘어가라는 속성이다.
+   
+   - @Resource annotation
+     1. 자동으로 @Resource가 붙은 **객체의 이름**과 같은 Bean(객체)를 스프링 컨테이너에서 찾아서 자동으로 주입해준다.
+     2. 필드, 메서드에서 사용 
+   
+   - @Inject annotation
+     @Autowired와 거의 비슷하다.
 
    - **만약 @Autowired에서 동일한 타입의 객체가 여러개이면 어떻게 구분해서 주입이 되는가?** (의존객체의 선택) (두개 이상이면 자동주입 객체를 판단하지 못해서 예외가 발생한다)
      1. @Qualifier annotation을 사용한다.
