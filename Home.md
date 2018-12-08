@@ -96,19 +96,19 @@
    - 여기서 보면 스프링 컨테이너, Bean(객체)는 생명주기가 같다고 볼 수 있다.
 
    - **Bean의 생성 시점, 소멸 시점에 특정 작업을 하고 싶으면 어떻게 하는가 ? (interface 사용하는 방법)** 
-     0. 사용하고자 하는 Bean을 정의한 Class에 implements 해서 오버라이딩 후 사용
+     - 사용하고자 하는 Bean을 정의한 Class에 implements 해서 오버라이딩 후 사용
      1. **생성 시점** (InitializingBean interface implement -> Override afterPropertiesSet)
      2. **소멸 시점** (DisposableBean interface implement -> Override destroy)
 
 
    - **Bean의 생성 시점, 소멸 시점에 특정 작업을 하고 싶으면 어떻게 하는가 ? (Method 사용하는 방법)** 
-     0. bean 속성 이용 객체가 생성될때는 init_method속성에 명시된 함수를 호출해라, 소멸될때는 destroy_method속성에 명시된 함수를 호출해라.
-     1. **생성 시점** 
-     2. 스프링 컨테이너에서 bean속성에 init_method="함수이름" 사용
-     3. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
-     4. **소멸 시점**
-     5. 스프링 컨네이너에서 bean속성에 destroy_method="함수 이름" 사용
-     6. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
+     - bean 속성 이용 객체가 생성될때는 init_method속성에 명시된 함수를 호출해라, 소멸될때는 destroy_method속성에 명시된 함수를 호출해라.
+     - **생성 시점** 
+     1. 스프링 컨테이너에서 bean속성에 init_method="함수이름" 사용
+     2. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
+     - **소멸 시점**
+     1. 스프링 컨네이너에서 bean속성에 destroy_method="함수 이름" 사용
+     2. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
 ***
 
 ### 웹 프로그래밍을 구축하기 위한 설계 모델
@@ -129,10 +129,10 @@
    - **Model2** (M2)
       - Model1 방식을 보안하고자 나온 방식 
       - 각각의 기능들을 모듈화 시킨다.
-        1. Service를 다룰 Controller를 따로 만듬 (모듈화)
-        2. 웹상에서 보여줄 기능들을 Service 모듈을 따로 만듬
-        3. DAO 모듈을 따로만듬 (DAO가 Model을 이용해서 DB와 통신)
-        4. 사용자에게 보여주기위한 View 모듈을 따로 만듬
+        - Service를 다룰 Controller를 따로 만듬 (모듈화)
+        - 웹상에서 보여줄 기능들을 Service 모듈을 따로 만듬
+        - DAO 모듈을 따로만듬 (DAO가 Model을 이용해서 DB와 통신)
+        - 사용자에게 보여주기위한 View 모듈을 따로 만듬
 
       - WAS : 
         - 요청 : 사용자 -> Controller -> Service -> DAO -> Model -> DB
@@ -144,6 +144,7 @@
 ***
 ### 스프링 MVC프레임워크 설계 구조 
    - ![](https://user-images.githubusercontent.com/43059335/49683911-71f89d80-fb0f-11e8-9a49-0669d666e438.png)
+   - (클라우드 -> 클라이언트)
 
 ***
  
