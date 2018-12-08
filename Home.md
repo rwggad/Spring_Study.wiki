@@ -109,3 +109,35 @@
      4. **소멸 시점**
      5. 스프링 컨네이너에서 bean속성에 destroy_method="함수 이름" 사용
      6. Bean(객체)가 정의된 class 에 "함수이름" 에 특정 작업 정의
+***
+
+### 웹 프로그래밍을 구축하기 위한 설계 모델
+   - 요청 순서 : 
+      1. 브라우저 (클라이언트) - 요청(Request) 
+      2. WAS(웹 어플리케이션 서버)
+      3. 데이터베이스
+      4. WAS(웹 어플리케이션 서버)
+      5. 브라우저 (클라이언트) - 응답(Response)
+
+   - **Model1** (M1)
+      - 한 곳에 다 몰아 넣자! (html안에(하나의 문서에) java, tag를 모두 넣어서 프로그래밍한다)
+      - 장점 : html안에다가 모든 언어를 넣어서 개발속도가 빠르다.
+      - 단점 : 모든 언어가 한곳에 있어서 보기가 힘듬(유지보수가 힘들다.)
+
+      - WAS : (사용자 <-> (JSP <-> Service & ADO) <-> DB)
+    
+   - **Model2** (M2)
+      - Model1 방식을 보안하고자 나온 방식 
+      - 각각의 기능들을 모듈화 시킨다.
+        1. Service를 다룰 Controller를 따로 만듬 (모듈화)
+        2. 웹상에서 보여줄 기능들을 Service 모듈을 따로 만듬
+        3. DAO 모듈을 따로만듬 (DAO가 Model을 이용해서 DB와 통신)
+        4. 사용자에게 보여주기위한 View 모듈을 따로 만듬
+
+      - WAS : 
+        - 요청 : 사용자 -> Controller -> Service -> DAO -> Model -> DB
+        - 응답 : DB -> Model -> DAO -> service -> Controller -> view -> 사용자
+               
+### MVC (Model View Control) 
+   - 위에서 제시한 Model2가 MVC 예제읻.
+ 
