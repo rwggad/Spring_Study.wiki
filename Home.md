@@ -139,5 +139,11 @@
         - 응답 : DB -> Model -> DAO -> service -> Controller -> view -> 사용자
                
 ### MVC (Model View Control) 
-   - 위에서 제시한 Model2가 MVC 예제읻.
+   - 위에서 제시한 Model2가 MVC 예시이다.
+
+***
+### 스프링 MVC프레임워크 설계 구조 
+   -
+
+***
  
