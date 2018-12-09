@@ -143,6 +143,6 @@
 
 ***
 ### 스프링 MVC프레임워크 설계 구조 
-    ![](https://user-images.githubusercontent.com/43059335/49693810-8ea0de00-fbc0-11e8-955d-ae2073e412c4.png)
+![](https://user-images.githubusercontent.com/43059335/49693819-bd1eb900-fbc0-11e8-9f79-c9445b80f653.png)
 ***
  
