@@ -143,8 +143,6 @@
 
 ***
 ### 스프링 MVC프레임워크 설계 구조 
-   - ![](https://user-images.githubusercontent.com/43059335/49683911-71f89d80-fb0f-11e8-9a49-0669d666e438.png)
-   - (클라우드 -> 클라이언트)
-
+    ![](https://user-images.githubusercontent.com/43059335/49693810-8ea0de00-fbc0-11e8-955d-ae2073e412c4.png)
 ***
  
