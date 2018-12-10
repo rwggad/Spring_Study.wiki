@@ -39,7 +39,7 @@
    - 쉽게 말해서 각각의 객체(Bean), 위에서 말한 인터페이스를 통해 만들어진 A,B,C...등등의 객체(Bean)들을 담고 있는 것.
 
    - Bean 서비스 객체 생성 방법
-      - context.xml파일로 작성
+      - context.xml파일로 작성 (스프링 설정 파일)
       - @Configuration annotation class 사용
       - @Service , @Component, @Repository annotation 사용
 ***
