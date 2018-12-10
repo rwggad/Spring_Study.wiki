@@ -37,8 +37,11 @@
 
 ### IOC 컨테이너
    - 쉽게 말해서 각각의 객체(Bean), 위에서 말한 인터페이스를 통해 만들어진 A,B,C...등등의 객체(Bean)들을 담고 있는 것.
-   - 소스 코드상에서 resorce 폴더에 xml파일들 또는 @Configuration annotation을 사용한 class들을 뜻한다.
 
+   - Bean 서비스 객체 생성 방법
+      - context.xml파일로 작성
+      - @Configuration annotation class 사용
+      - @Service , @Component, @Repository annotation 사용
 ***
 
 ### Bean(객체)
