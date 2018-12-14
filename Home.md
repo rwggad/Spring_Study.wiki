@@ -165,8 +165,18 @@
 ***
 
 ### Redirect
-     - 현재의 페이지에서 특정 페이지로 전환하는 기능
+   - 현재의 페이지에서 특정 페이지로 전환하는 기능
 
+***
+### interceptor
+   - Redirect 가 빈번하게 일어나는 경우에 사용되는 기능 
+   - 요청 -> DispatcherServlet <-> _**Handlerinterceptor(인터페이스)**_ <-> Handler <-> View (DispatcherServlet 과 Handler 사이에 존재해서 
+   - Handlerinterceptor구성
+     - preHandle() : Controller가 작업하기 전에 어떤 특정 작업을 걸어두겠다.
+     - postHandle() : Controller가 작업한 후에 어떤 특정 작업을 걸어두겠다.
+     - afterHandle() : Controller, View 작업이 완전히 끝난 이후에 특정 작업을 걸어두겠다.
+
+   - Handlerinterceptor는 인터페이스라서 사용하려면 모두 오버라이딩 해서 구현해야하는 번거로움 때문에 HandlerAdpter class 가 있다.
 ***
 마지막 수정 : 2018.12.11 16:25
  
