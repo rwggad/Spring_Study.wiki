@@ -181,7 +181,7 @@
    - jdbc는 일련의 과정을 거치면서 db와 통신한다 ( 드라이버 로딩-> DB 연결 -> SQL작성-> 자원해제 )
    - 이러한 연결과 해제를 통신을 할 때마다 하면 너무 중복코드도 많고 번거롭기 때문에 그걸 해결하고자 spring에선 template를 제공한다.
    - jdbc template는 로딩, db연결, 해제를 알아서 해준다. 개발자는 sql 작성 만 하면된다.
-   - DriverManagerDataSource 사용
+   - DriverManagerDataSource(DataSource) 사용
 
 마지막 수정 : 2018.12.11 16:25
  
