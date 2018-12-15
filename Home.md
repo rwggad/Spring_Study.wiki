@@ -183,5 +183,9 @@
    - jdbc template는 로딩, db연결, 해제를 알아서 해준다. 개발자는 sql 작성 만 하면된다.
    - DriverManagerDataSource(DataSource) 사용
 
+### Connection Pool
+   - DriverManagerDataSource(DataSource)
+   - 웹사이트를 구축하면 여러명의 사용자가 사용하게 된다. 그때 매번 여러명의 사용자가 사용할 때 마다 DB 커넥션, 로딩을 해주면 메모리를 상당히 많이 차지 하기 때문에 과부하가 올 수 도있다.
+   - 그래서 매번 요청이 올때마다 만드는게 아니라 미리 만들어두고 그걸 계속해서 사용한다.
 마지막 수정 : 2018.12.11 16:25
  
