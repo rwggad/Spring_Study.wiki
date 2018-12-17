@@ -19,79 +19,52 @@
 ### Spring IoC Conatiner
    - IoC 컨테이너는 Bean(객체)들을 만들어주고 서로 엮어주는 역활을 한다. 
    - Bean(객체)들의 집합체
-
+   - IoC Container 정의 방법
+     - .xml (applicationContext.xml) 로 정의
+     - .class (@Configuration) 로 정의 
 ***
-### Bean?
+#### > Bean?
    - Bean(객체)는 Spring IoC Container가 관리하는 객체를 뜻 한다.
    - 이런 객체를 등록하는 방법은 크게 두가지가 있다.
-     - Spring IoC Container에서 직접 정의 해서 생성 (@Bean 또는 xml에서 Bean tag로 생성)
+     - Spring IoC Container에서 직접 정의 해서 생성 ( .class -> @Bean OR .xml -> Bean tag 로 생성)
      - Compoment-scan을 이용해서 Annotation 을 사용하는 방법 (@Compoment, @Repository, @Service, @Controller ... )
+   - 이 Bean(객체)들은 2가지의 특성을 가진다.
+     - Singleton(싱글톤) : 쉽게 말해서 생성된 Bean(객체)는 하나 뿐이라서 어느곳에서 사용해도 공유가 된다. ( = 동일한 객체의 참조), Spring IoC Container의 기본 값
+     - ProtoType(프로토 타입) : Bean(객체)를 참조 하려 할 때마다 새롭게 생성되기 때문에 공유가 되지 않는다, 개발자가 직접 scope 값을 설정 해줘야한다.
+
 ***
 
 ### DI (Dependency Injection)
-   - 의존성 주입
+   - 의존성 주입, **이건 Spring 만의 기능이 절대 아니다.**
+   - 위에서 의존성이 뭔지 정의 했다. 이런 의존성을 주입하는 방법이 크게 내부,외부 2가지가 있다.
+     - ##### 내부 : A클래스에서 B객체를 직접 new 연산자로 만들어서 주입하는 방법. ex) 일체형 배터리 장난감
+     - ##### 외부 : A클래스에서 Construct() 또는 Setter()로 B객체를 받아서 인스턴스 변수에 주입하는방법. ex) 교체형 배터리 장난감
+   - 내부에서 주입 받는 경우는 정해놓으면 바꾸기가 힘들지만 외부에서 주입 받는 경우는 경우에 따라서 바꿀 수 있기 때문에 유연성이 좋다.
+   - **Spring은 외부에서(Spring IoC Container) 주입 하는 방법을 사용하고 있다.**
 
-   - A객체에서 B, C 객체를 가지는 방법 (의존성 주입의 2가지 방법)
-     1. B와 C객체를 직접 new 연산자로 만듬 ex) 베터리 일체형 장난감
-     2. A에서 setter()나 Construct(생성자)로 외부에서 받은 B와 C객체를 넣는다. ex) 베터리 분리형 장난감
+### Spring 에서의 DI 방법들
+   - 직접 주입
+     - IoC Container에서 직접 Construct() 또는 Setter()로 직접 주입
+   - 자동 주입 (직접 명시 하지 않아도 자동으로 주입)
+     - Annotation을 사용 (@Autowired, @Resource, @inject)
 
-   - 1번같은 경우는 한번 정해놓으면 바꾸기가 힘들다. (별로 좋지 못한 방법)
-
-   - 2번 같은 경우는 A는 그냥 가만히 있는데 B와 C를 외부에서 누군가 생성해서 A에 넣어주는 방식이다. (외부에서 의존하는 객체를 주입해준다). 유연성이 좋다. (Spring에서 주로 사용하는 방법)
-   - 즉 A클래스에 B와 C 클래스의 인스턴스 변수를 선언한다. 그리고 Setters나 Construct(생성자) 로 B와 C를 입력받는다.
-
-   - 스프링은 스프링 컨테이너에서 만들어진 객체들(Beans)을  사용하고 싶을 때 사용하게 된다.
-
+     - @Autowired (Spring 표준)
+       - 자동으로 IoC Container에 있는 Bean들중에 @Autowired를 사용한 객체와 타입이 같은 Bean을 찾아서 주입해준다. 
+       - 필드, 생성자, 메서드에서 사용 
+     - @Resource 
+       - @Autowired는 객체 타입을 보고 구별하지만 이건 객체의 이름을 보고 찾아서 자동 주입해준다.
+     - @Inject
+       - @Autowired와 비슷하다.
 ***
-
-***
-
-### IOC 컨테이너
-   - 쉽게 말해서 각각의 객체(Bean), 위에서 말한 인터페이스를 통해 만들어진 A,B,C...등등의 객체(Bean)들을 담고 있는 것.
-
-   - Bean 서비스 객체 생성 방법
-      - context.xml파일로 작성 (스프링 설정 파일)
-      - @Configuration annotation class 사용
-      - @Service , @Component, @Repository annotation 사용
-***
-
-### Bean(객체)
-   - 스프링 컨테이너에서 생성되는 객체 
-
-   - 스프링에서 생성되는 Bean(객체)들은 두가지 type이 존재한다.
-     1. singleton (싱글톤)이란 스프링 컨테이너에서 생성된 특정 Bean은 하나의 객체이기 때문에 각각 다른 곳에서 getBean으로 사용해도 같은 Bean을 참조하게 된다. (동일한 객체의 참조) - default
-
-     2. prototype (프로토타입)이란 싱글톤과는 반대 개념으로 getBean을 사용할 떄 마다 새로운 Bean을 생성해준다. (스프링 컨테이너에서 Bean을 정의할 떄 scope속성으로 속성값을 prototype이라는 속성값을 부여해준다. - 흔하지는 않음
-
-***
-
-### 의존객체 자동주입?
-   - 스프링 설정파일에서 (스프링 컨테이너) 의존객체를 주입할 때 Constructor-org(생성자로 의존성 객체 주입) 또는 property(함수의 매개변수로 의존성 객체 주입) 태그로 의존 대상을 명시하지 않아도 스프링 컨테이너가 자동으로 의존객체 대상을 찾아서 주입해주는 것
-
-   - @Autowired, @Resource, @Inject annnotation을 사용하는 방법들이 있다. (스프링 프레임워크에서 표준은 @Autowired이다) 
-   
-   - @Autowired annotation
-     1. 스프링 프레임워크에서 주로 사용하는 표준 방식이다.
-     2. 자동으로 @Autowired가 붙은 **객체의 타입**과 같은 Bean(객체)를 스프링 컨테이너에서 찾아서 자동으로 주입해준다.
-     3. 필드, 생성자, 메서드에서 사용 
-     4. 만약 생성자가 아닌곳에서 사용한다면 기본 생성자가 존재해야한다.
-     5. @Autowired(requried = ?) 속성값이 있는데 ? = false 이면 스프링 컨테이너에서 자동으로 주입하려는 Bean(객체)가 존재하지 않는다면 예외 처리가 아니라 그냥 넘어가라는 속성이다.
-   
-   - @Resource annotation
-     1. 자동으로 @Resource가 붙은 **객체의 이름**과 같은 Bean(객체)를 스프링 컨테이너에서 찾아서 자동으로 주입해준다.
-     2. 필드, 메서드에서 사용 
-   
-   - @Inject annotation
-     1. @Autowired와 거의 비슷하다.
-
-   - **만약 @Autowired에서 동일한 타입의 객체가 여러개이면 어떻게 구분해서 주입이 되는가?** (의존객체의 선택) (두개 이상이면 자동주입 객체를 판단하지 못해서 예외가 발생한다)
-     1. @Qualifier annotation을 사용한다. (xml 파일에 qualifier 속성 부여, 
-     2. 또는 스프링 컨테이너에 명시된 동일한 타입의 여러객체의 id값을 사용하려는 곳의 이름과 똑같이 하면 사용가능 (추천x)
-
-   - **만약 @Inject에서 동일한 타입의 객체가 여러개이면 어떻게 구분해서 주입이 되는가?** (의존객체의 선택) (두개 이상이면 자동주입 객체를 판단하지 못해서 예외가 발생한다)
-     1. @Named annotation을 사용한다.
-     2. @Named(value = "사용하려는 bean id ")
-
+#### > @Autowired 또는 @Inject를 이용할 때 막약 Spring IoC Conatiner에 같은 타입의 Bean(객체)가 여러개있으면 어떻게 되는가?
+   - 따로 설정을 하지 않으면 자동 주입객체 타입을 정하지 못해서 예외 처리가 발생한다! 그래서 따로 설정을 해줘야한다.
+   - @Autowired 사용할 경우
+     - Spring IoC Container에서 해당 Bean(객체)에 qualifier 속성으로 value 를 만들어준다.
+     - 그리고 주입할 대상에서 @Autowired 밑에 @Qualifier 로 속성 값을 명시해준다.
+     - @Qualifier("value")
+   - @Inject 사용할 경우
+     - Spring IoC Container에서 따로 값을 설정 할 필요없이 주입하려는 대상에서 @Named 를 사용한다.
+     - @Named(value = "Bean id")   
 ***
 ### 생명주기
    - 스프링에서 제공하는 interface 이용, init_method, destory_method 이용
