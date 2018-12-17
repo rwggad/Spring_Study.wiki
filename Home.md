@@ -51,10 +51,13 @@
      - @Autowired (Spring 표준)
        - 자동으로 IoC Container에 있는 Bean들중에 @Autowired를 사용한 객체와 타입이 같은 Bean을 찾아서 주입해준다. 
        - 필드, 생성자, 메서드에서 사용 
+       - 자동주입 체크(@Autowired(required = "false or true") : 여기서 false값을 주면 자동 주입을 하려는 Bean이 없어도 Spring은 예외를 처리하지 않고 넘어간다.
      - @Resource 
        - @Autowired는 객체 타입을 보고 구별하지만 이건 객체의 이름을 보고 찾아서 자동 주입해준다.
+       - 필드, 메서드에서 사용 
      - @Inject
        - @Autowired와 비슷하다.
+     - 참고로 기본생성자가 없을 때 필드나 메서드에 자동주입을 할 경우 예외가 발생한다. 그래서 생성자에서 사용하는게 아니면 무조건 기본 생성자가 있어야한다!!
 ***
 #### > @Autowired 또는 @Inject를 이용할 때 막약 Spring IoC Conatiner에 같은 타입의 Bean(객체)가 여러개있으면 어떻게 되는가?
    - 따로 설정을 하지 않으면 자동 주입객체 타입을 정하지 못해서 예외 처리가 발생한다! 그래서 따로 설정을 해줘야한다.
