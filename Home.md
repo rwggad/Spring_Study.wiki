@@ -9,18 +9,23 @@
    - 즉 객체 A와 B가 있을 때 A클래스 안에서 B객체를 사용한다면 A는 B에 의존한다 라고 볼 수 있다.
      - example1 package 를 예로본다면 main class에서 calculation 객체를 이용하고 있기 때문에 main은 calculation에 의존한다 라고 본다.
 
-*** 
-##Spring!
+***
+## Spring!
 
 ### IoC (Inversion Of Controll)
    - 제어의 역전!
    - 보통 개발을 할 때는 개발자가 어떠한 기능에 제어권을 직접 관리를 한다.(ex 의존성) 하지만 IoC는 이러한 제어권의 역전 즉 개발자가 직접 관리 하는게 아니라 누군가가 해준다는 뜻이다.
 
-### IoC Conatiner
+### Spring IoC Conatiner
    - IoC 컨테이너는 Bean(객체)들을 만들어주고 서로 엮어주는 역활을 한다. 
    - Bean(객체)들의 집합체
 
-
+***
+### Bean?
+   - Bean(객체)는 Spring IoC Container가 관리하는 객체를 뜻 한다.
+   - 이런 객체를 등록하는 방법은 크게 두가지가 있다.
+     - Spring IoC Container에서 직접 정의 해서 생성 (@Bean 또는 xml에서 Bean tag로 생성)
+     - Compoment-scan을 이용해서 Annotation 을 사용하는 방법 (@Compoment, @Repository, @Service, @Controller ... )
 ***
 
 ### DI (Dependency Injection)
@@ -38,9 +43,6 @@
    - 스프링은 스프링 컨테이너에서 만들어진 객체들(Beans)을  사용하고 싶을 때 사용하게 된다.
 
 ***
-
-### IOC
-   -
 
 ***
 
