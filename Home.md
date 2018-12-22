@@ -134,6 +134,9 @@
 ***
 ### 스프링 MVC프레임워크 설계 구조 
 ![](https://user-images.githubusercontent.com/43059335/49693819-bd1eb900-fbc0-11e8-9f79-c9445b80f653.png)
+
+   - 최초로 사용자가 요청을 하면 spring 에서는 dispatcher servlet에 요청을 보낸다 그러면 dispatcher에서는 handler에게 현재 요청에 맞는 controller와 해당 controller에서 알맞은 메서드를 찾아서 처리 후 Model/view 형태로 dispatcher에 다시 전달해준다. 전달받은 dispatcher는 viewResolver에 처리에 알맞은 view를 선택해서 사용자에게 응답을 해준다. 
+
 ***
 
 ### 세선, 쿠키
